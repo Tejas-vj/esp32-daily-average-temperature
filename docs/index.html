@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 Daily Average Temperature - Team 12</title>
+<meta name="description" content="Linux-based Python project that calculates daily average, minimum and maximum temperature from ESP32 records.">
+<style>
+:root{--bg:#0b0e1a;--card:#141a2e;--line:#232b45;--text:#e8ebf5;--mute:#98a1bd;--a:#8b7cf6;--b:#f0836b;--ok:#3ddc97}
+@media (prefers-color-scheme: light){:root{--bg:#f6f7fb;--card:#fff;--line:#dfe3ee;--text:#171a2b;--mute:#5a6280}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{padding:64px 0 36px;border-bottom:1px solid var(--line)}
+.tag{display:inline-block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:10px 0 14px}
+h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);max-width:680px;margin:0 0 24px}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600;margin:0 8px 8px 0;background:var(--card)}
+.btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+h2{font-size:24px;margin:0 0 6px}
+h2:after{content:"";display:block;width:56px;height:4px;border-radius:2px;margin-top:8px;background:linear-gradient(90deg,var(--a),var(--b))}
+p.sub{color:var(--mute);margin:12px 0 20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.step{display:flex;gap:14px;align-items:flex-start}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:15px}
+th{color:var(--mute);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+tr:last-child td{border-bottom:0}
+pre{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;overflow:auto;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;margin:0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+.cmd{color:var(--ok)}
+footer{padding:28px 0 56px;color:var(--mute);font-size:14px}
+a{color:var(--a)}
+@media(max-width:600px){th:nth-child(3),td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="tag">Linux and Scripting Language (26EECF102) &middot; KLE Tech &middot; Division O &middot; Team 12</span>
+  <h1>Calculating <span>Daily Average Temperature</span> from ESP32 Records</h1>
+  <p class="lead">A Linux-based Python project that reads temperature records logged by an ESP32, removes invalid readings, and produces the daily average, minimum and maximum as a CSV file and a text report. Python standard library only, with nothing to install.</p>
+  <a class="btn primary" href="https://github.com/Tejas-vj/esp32-daily-average-temperature">View on GitHub</a>
+  <a class="btn" href="#run">How to run</a>
+  <a class="btn" href="#team">Team</a>
+</div></header>
+
+<main class="wrap">
+<section id="what">
+  <h2>What it does</h2>
+  <p class="sub">The program works through the same steps on every run.</p>
+  <div class="grid">
+    <div class="card"><div class="step"><div class="num">1</div><div><h3>Read</h3><p>Loads ESP32 records from CSV files in <code>data/input/</code> with columns <code>timestamp,temperature</code>.</p></div></div></div>
+    <div class="card"><div class="step"><div class="num">2</div><div><h3>Clean</h3><p>Drops malformed rows and readings outside the valid range set in <code>config/settings.conf</code>.</p></div></div></div>
+    <div class="card"><div class="step"><div class="num">3</div><div><h3>Calculate</h3><p>Groups readings by date and finds the average, minimum and maximum for each day.</p></div></div></div>
+    <div class="card"><div class="step"><div class="num">4</div><div><h3>Report and log</h3><p>Writes a CSV result and a text report, and logs every run to <code>logs/execution.log</code>.</p></div></div></div>
+  </div>
+</section>
+
+<section id="structure">
+  <h2>Project structure</h2>
+  <p class="sub">Each module has one job and one owner.</p>
+<pre>esp32-daily-average-temperature/
+  README.md
+  config/settings.conf
+  data/input/esp32_sample.csv
+  data/processed/
+  src/main.py
+  src/modules/data_reader.py
+  src/modules/calculator.py
+  src/modules/report_writer.py
+  scripts/install.sh
+  scripts/run.sh
+  scripts/generate_sample_data.py
+  tests/test_main.py
+  logs/execution.log
+  results/output/daily_average.csv
+  results/reports/summary_report.txt</pre>
+</section>
+
+<section id="run">
+  <h2>How to run</h2>
+  <p class="sub">In an Ubuntu terminal (WSL on Windows works too).</p>
+<pre><span class="cmd">git clone</span> https://github.com/Tejas-vj/esp32-daily-average-temperature.git
+<span class="cmd">cd</span> esp32-daily-average-temperature
+<span class="cmd">bash</span> scripts/install.sh
+<span class="cmd">bash</span> scripts/run.sh
+<span class="cmd">python3 -m unittest</span> discover -s tests</pre>
+  <p class="sub">Results appear in <code>results/output/daily_average.csv</code> and <code>results/reports/summary_report.txt</code>. To use real ESP32 data, put your CSV files in <code>data/input/</code> and run <code>bash scripts/run.sh</code> again.</p>
+</section>
+
+<section id="team">
+  <h2>Team 12</h2>
+  <p class="sub">Work was done in a fixed order and committed separately, so the Git history shows who did what.</p>
+  <table>
+    <tr><th>Member</th><th>USN</th><th>Contribution</th></tr>
+    <tr><td>Tejas Javali</td><td>01FE26BEC019</td><td>Repository and structure, configuration, data reader, sample data</td></tr>
+    <tr><td>Pratham Sogali</td><td>01FE26BEC041</td><td>Daily average calculator and unit tests</td></tr>
+    <tr><td>Sudheer Alabal</td><td>01FE26BEC021</td><td>Report writer and main program with logging</td></tr>
+    <tr><td>Prajwal Kolambi</td><td>01FE26BEC142</td><td>Install and run scripts, README, final full run</td></tr>
+  </table>
+</section>
+</main>
+
+<footer><div class="wrap">Course project &middot; KLE Tech &middot; Team 12 &middot; <a href="https://github.com/Tejas-vj/esp32-daily-average-temperature">Source code</a></div></footer>
+</body>
+</html>
