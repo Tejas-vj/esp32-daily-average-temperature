@@ -37,7 +37,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
 .cmd{color:var(--ok)}
 footer{padding:28px 0 56px;color:var(--mute);font-size:14px}
 a{color:var(--a)}
-@media(max-width:600px){th:nth-child(3),td:nth-child(3){display:none}}
+@media(max-width:600px){}
 </style>
 </head>
 <body>
@@ -60,6 +60,27 @@ a{color:var(--a)}
     <div class="card"><div class="step"><div class="num">3</div><div><h3>Calculate</h3><p>Groups readings by date and finds the average, minimum and maximum for each day.</p></div></div></div>
     <div class="card"><div class="step"><div class="num">4</div><div><h3>Report and log</h3><p>Writes a CSV result and a text report, and logs every run to <code>logs/execution.log</code>.</p></div></div></div>
   </div>
+</section>
+
+<section id="example">
+  <h2>Example input and result</h2>
+  <p class="sub">Simulated sample data: 144 readings, one every 30 minutes, for 15 to 17 December 2026. Real ESP32 files are processed the same way.</p>
+  <h3 style="margin:0 0 8px;font-size:16px">Input: data/input/esp32_sample.csv (first rows)</h3>
+<pre>timestamp,temperature
+2026-12-15 00:00:00,20.9
+2026-12-15 00:30:00,19.8
+2026-12-15 01:00:00,19.6
+2026-12-15 01:30:00,19.2
+2026-12-15 02:00:00,19.4
+2026-12-15 02:30:00,19.2</pre>
+  <h3 style="margin:22px 0 8px;font-size:16px">Output: daily average, minimum and maximum (&deg;C)</h3>
+  <table>
+    <tr><th>Date</th><th>Readings</th><th>Average</th><th>Minimum</th><th>Maximum</th></tr>
+    <tr><td>2026-12-15</td><td>48</td><td>24.94</td><td>18.6</td><td>31.3</td></tr>
+    <tr><td>2026-12-16</td><td>48</td><td>24.98</td><td>18.9</td><td>31.2</td></tr>
+    <tr><td>2026-12-17</td><td>48</td><td>25.04</td><td>18.7</td><td>31.4</td></tr>
+  </table>
+  <p class="sub">Readings outside the valid range (-40 to 85 &deg;C) and malformed rows are skipped and logged.</p>
 </section>
 
 <section id="structure">
